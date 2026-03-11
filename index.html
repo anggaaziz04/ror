@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Generasi Muda Hebat – Platform inspirasi dan semangat generasi muda Indonesia yang kreatif, inovatif, dan berprestasi." />
+  <title>Generasi Muda Hebat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="animations.css" />
+</head>
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- PAGE LOADER -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-emblem">
+      <svg viewBox="0 0 100 100" width="80" height="80">
+        <polygon points="50,8 60,36 91,36 67,55 76,83 50,64 24,83 33,55 9,36 40,36"
+          fill="#fbbf24" opacity="0"/>
+        <animate attributeType="CSS" attributeName="opacity" from="0" to="1" dur="0.5s" fill="freeze"/>
+      </svg>
+      <div class="loader-ring"></div>
+    </div>
+    <p class="loader-text">Generasi Muda Hebat</p>
+    <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">★</span>
+        <span class="logo-text">GMH</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda" class="nav-link">Beranda</a></li>
+        <li><a href="#tentang" class="nav-link">Tentang</a></li>
+        <li><a href="#program" class="nav-link">Program</a></li>
+        <li><a href="#tokoh" class="nav-link">Tokoh</a></li>
+        <li><a href="#galeri" class="nav-link">Galeri</a></li>
+        <li><a href="#kontak" class="nav-link">Kontak</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="beranda">
+    <canvas id="particleCanvas"></canvas>
+    <div class="hero-bg-grid"></div>
+
+    <!-- Morphing blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal-up" data-delay="0">🇮🇩 Indonesia Bangkit</div>
+
+      <h1 class="hero-title">
+        <span class="split-text reveal-up" data-delay="100">GENERASI</span>
+        <span class="split-text gold glitch-text reveal-up" data-delay="200" data-text="MUDA HEBAT">MUDA HEBAT</span>
+      </h1>
+
+      <p class="hero-slogan reveal-up" data-delay="300">"Berkarya, Menginspirasi, dan Membangun Masa Depan."</p>
+
+      <!-- ANIMATED EMBLEM -->
+      <div class="emblem-wrapper reveal-scale" data-delay="400" id="emblem">
+        <div class="emblem-particles" id="emblemParticles"></div>
+        <div class="emblem-orbit orbit-1">
+          <div class="orbit-dot"></div>
+        </div>
+        <div class="emblem-orbit orbit-2">
+          <div class="orbit-dot"></div>
+        </div>
+        <div class="emblem-ring ring-outer"></div>
+        <div class="emblem-ring ring-middle"></div>
+        <div class="emblem-ring ring-inner"></div>
+        <div class="emblem-core" id="emblemCore">
+          <svg class="emblem-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#050505"/>
+                <stop offset="50%" style="stop-color:#0d1b45"/>
+                <stop offset="100%" style="stop-color:#1e3a8a"/>
+              </linearGradient>
+              <filter id="starGlow">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="emblemShadow">
+                <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="rgba(37,99,235,0.7)"/>
+              </filter>
+            </defs>
+            <path d="M100 10 L170 40 L170 110 Q170 160 100 190 Q30 160 30 110 L30 40 Z"
+              fill="url(#shieldGrad)" stroke="#60a5fa" stroke-width="2.5" filter="url(#emblemShadow)"/>
+            <circle cx="100" cy="100" r="55" fill="none" stroke="rgba(96,165,250,0.5)" stroke-width="1"
+              stroke-dasharray="4 3" opacity="0.7">
+              <animateTransform attributeName="transform" type="rotate"
+                from="0 100 100" to="360 100 100" dur="20s" repeatCount="indefinite"/>
+            </circle>
+            <polygon points="100,42 110,75 145,75 118,95 128,128 100,108 72,128 82,95 55,75 90,75"
+              fill="#fff" filter="url(#starGlow)"/>
+            <polygon points="100,58 106,76 125,76 110,87 116,105 100,94 84,105 90,87 75,76 94,76"
+              fill="#60a5fa" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="emblem-glow"></div>
+      </div>
+
+      <div class="hero-cta reveal-up" data-delay="500">
+        <a href="#tentang" class="btn btn-primary magnetic" id="btnMulai">
+          <span>Mulai Sekarang</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="#program" class="btn btn-outline magnetic" id="btnProgram">
+          <span>Lihat Program</span>
+        </a>
+      </div>
+
+      <div class="hero-stats reveal-up" data-delay="600">
+        <div class="stat-item">
+          <span class="stat-number" data-target="5000">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Anggota Aktif</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="120">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Program Dijalankan</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="34">0</span><span class="stat-suffix"></span>
+          <span class="stat-label">Provinsi di Indonesia</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll ke bawah</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- WAVE DIVIDER -->
+  <div class="wave-divider wave-1">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z" fill="#080d18"/>
+    </svg>
+  </div>
+
+  <!-- ===== TENTANG KAMI ===== -->
+  <section class="tentang" id="tentang">
+    <!-- floating shapes -->
+    <div class="float-shape fs-circle fs-1"></div>
+    <div class="float-shape fs-square fs-2"></div>
+    <div class="float-shape fs-triangle fs-3"></div>
+
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag reveal-up" data-delay="0">Tentang Kami</span>
+        <h2 class="section-title reveal-up" data-delay="100">Siapa Kami <span class="gold">?</span></h2>
+        <p class="section-subtitle reveal-up" data-delay="200">Komunitas anak muda Indonesia yang bersemangat untuk tumbuh, berkarya, dan memberi dampak positif bagi bangsa.</p>
+      </div>
+
+      <div class="tentang-grid">
+        <div class="tentang-visual reveal-left" data-delay="0">
+          <div class="visual-card main-card">
+            <div class="visual-icon floating-emoji">🚀</div>
+            <h3>Generasi Penerus Bangsa</h3>
+            <p>Kami percaya setiap anak muda memiliki potensi luar biasa yang siap untuk dikembangkan.</p>
+          </div>
+          <div class="visual-card side-card-top pulse-card">
+            <span class="mini-icon">💡</span>
+            <span>Inovatif</span>
+          </div>
+          <div class="visual-card side-card-bottom pulse-card">
+            <span class="mini-icon">🌟</span>
+            <span>Berprestasi</span>
+          </div>
+          <!-- Decorative ring behind cards -->
+          <div class="visual-ring-bg"></div>
+        </div>
+
+        <div class="tentang-content reveal-right" data-delay="0">
+          <div class="visi-misi-tabs">
+            <button class="tab-btn active" data-tab="visi" id="tabVisi">Visi</button>
+            <button class="tab-btn" data-tab="misi" id="tabMisi">Misi</button>
+            <button class="tab-btn" data-tab="nilai" id="tabNilai">Nilai</button>
+          </div>
+
+          <div class="tab-content active" id="tab-visi">
+            <div class="tab-icon bounce-icon">🎯</div>
+            <h3>Visi Kami</h3>
+            <p>Menjadi komunitas generasi muda Indonesia terdepan yang melahirkan pemimpin-pemimpin masa depan, inovator, dan agen perubahan yang membawa kebanggaan bagi bangsa di kancah nasional maupun internasional.</p>
+            <ul class="visi-list">
+              <li class="list-item-animate"><i class="fas fa-check-circle"></i> Mewujudkan generasi muda yang berkarakter</li>
+              <li class="list-item-animate"><i class="fas fa-check-circle"></i> Mendorong inovasi dan kreativitas tanpa batas</li>
+              <li class="list-item-animate"><i class="fas fa-check-circle"></i> Membangun Indonesia yang lebih baik</li>
+            </ul>
+          </div>
+
+          <div class="tab-content" id="tab-misi">
+            <div class="tab-icon bounce-icon">⚡</div>
+            <h3>Misi Kami</h3>
+            <ul class="misi-list">
+              <li><span class="misi-num">01</span><p>Menyelenggarakan program pengembangan diri, pelatihan kepemimpinan, dan peningkatan kompetensi.</p></li>
+              <li><span class="misi-num">02</span><p>Memfasilitasi kolaborasi antar generasi muda dari berbagai latar belakang dan daerah.</p></li>
+              <li><span class="misi-num">03</span><p>Menciptakan ekosistem inovasi untuk mendukung kreativitas dan kewirausahaan pemuda.</p></li>
+              <li><span class="misi-num">04</span><p>Memperkuat nilai-nilai kebangsaan, integritas, dan semangat gotong royong.</p></li>
+            </ul>
+          </div>
+
+          <div class="tab-content" id="tab-nilai">
+            <div class="tab-icon bounce-icon">💎</div>
+            <h3>Nilai-Nilai Kami</h3>
+            <div class="nilai-grid">
+              <div class="nilai-item"><span>🔮</span><strong>Integritas</strong></div>
+              <div class="nilai-item"><span>🌱</span><strong>Kolaborasi</strong></div>
+              <div class="nilai-item"><span>⚡</span><strong>Inovasi</strong></div>
+              <div class="nilai-item"><span>🏆</span><strong>Prestasi</strong></div>
+              <div class="nilai-item"><span>❤️</span><strong>Nasionalisme</strong></div>
+              <div class="nilai-item"><span>🎯</span><strong>Komitmen</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE DIVIDER -->
+  <div class="wave-divider wave-2">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C360,0 720,80 1080,40 C1260,20 1380,60 1440,40 L1440,80 L0,80 Z" fill="#06090f"/>
+    </svg>
+  </div>
+
+  <!-- ===== PROGRAM ===== -->
+  <section class="program" id="program">
+    <div class="program-bg-decoration"></div>
+    <!-- Animated grid lines -->
+    <div class="program-grid-lines"></div>
+
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag reveal-up" data-delay="0">Program Unggulan</span>
+        <h2 class="section-title reveal-up" data-delay="100">Program <span class="gold">Kami</span></h2>
+        <p class="section-subtitle reveal-up" data-delay="200">Ragam program dirancang untuk mengembangkan potensi dan passion generasi muda Indonesia.</p>
+      </div>
+
+      <div class="program-grid">
+
+        <div class="program-card reveal-up" data-delay="0" id="card-workshop">
+          <div class="card-shimmer"></div>
+          <div class="card-glow"></div>
+          <div class="card-number">01</div>
+          <div class="card-icon-wrap">
+            <div class="card-icon">💻</div>
+          </div>
+          <div class="card-badge">Teknologi</div>
+          <h3>Workshop Teknologi</h3>
+          <p>Pelatihan intensif di bidang coding, AI, machine learning, dan teknologi terkini yang langsung dipraktekkan.</p>
+          <ul class="card-features">
+            <li><i class="fas fa-star"></i> Web &amp; Mobile Dev</li>
+            <li><i class="fas fa-star"></i> AI &amp; Data Science</li>
+            <li><i class="fas fa-star"></i> Cybersecurity</li>
+          </ul>
+          <a href="#kontak" class="card-btn magnetic">Daftar Sekarang <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="program-card reveal-up" data-delay="100" id="card-leadership">
+          <div class="card-shimmer"></div>
+          <div class="card-glow"></div>
+          <div class="card-number">02</div>
+          <div class="card-icon-wrap">
+            <div class="card-icon">🎖️</div>
+          </div>
+          <div class="card-badge">Kepemimpinan</div>
+          <h3>Pelatihan Kepemimpinan</h3>
+          <p>Program pengembangan karakter dan jiwa kepemimpinan untuk mencetak pemimpin muda yang tangguh dan berintegritas.</p>
+          <ul class="card-features">
+            <li><i class="fas fa-star"></i> Public Speaking</li>
+            <li><i class="fas fa-star"></i> Strategic Thinking</li>
+            <li><i class="fas fa-star"></i> Team Management</li>
+          </ul>
+          <a href="#kontak" class="card-btn magnetic">Daftar Sekarang <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="program-card reveal-up" data-delay="200" id="card-kreatif">
+          <div class="card-shimmer"></div>
+          <div class="card-glow"></div>
+          <div class="card-number">03</div>
+          <div class="card-icon-wrap">
+            <div class="card-icon">🎨</div>
+          </div>
+          <div class="card-badge">Kreativitas</div>
+          <h3>Komunitas Kreatif</h3>
+          <p>Ruang ekspresi dan kolaborasi bagi anak muda kreatif di bidang seni, desain, musik, konten digital, dan budaya.</p>
+          <ul class="card-features">
+            <li><i class="fas fa-star"></i> Digital Art &amp; Design</li>
+            <li><i class="fas fa-star"></i> Content Creation</li>
+            <li><i class="fas fa-star"></i> Musik &amp; Budaya</li>
+          </ul>
+          <a href="#kontak" class="card-btn magnetic">Daftar Sekarang <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="program-card reveal-up" data-delay="300" id="card-inovasi">
+          <div class="card-shimmer"></div>
+          <div class="card-glow"></div>
+          <div class="card-number">04</div>
+          <div class="card-icon-wrap">
+            <div class="card-icon">🚀</div>
+          </div>
+          <div class="card-badge">Inovasi</div>
+          <h3>Program Inovasi</h3>
+          <p>Inkubator startup dan program inovasi sosial untuk anak muda yang ingin mengubah ide besar menjadi solusi nyata.</p>
+          <ul class="card-features">
+            <li><i class="fas fa-star"></i> Startup Incubator</li>
+            <li><i class="fas fa-star"></i> Inovasi Sosial</li>
+            <li><i class="fas fa-star"></i> Pitching &amp; Funding</li>
+          </ul>
+          <a href="#kontak" class="card-btn magnetic">Daftar Sekarang <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE DIVIDER -->
+  <div class="wave-divider wave-3">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,20 C180,60 360,0 540,40 C720,80 900,10 1080,50 C1260,80 1380,20 1440,40 L1440,80 L0,80 Z" fill="#080d18"/>
+    </svg>
+  </div>
+
+  <!-- ===== TOKOH MUDA INSPIRATIF ===== -->
+  <section class="tokoh" id="tokoh">
+    <div class="tokoh-bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag reveal-up" data-delay="0">Inspirasi</span>
+        <h2 class="section-title reveal-up" data-delay="100">Tokoh Muda <span class="gold">Inspiratif</span></h2>
+        <p class="section-subtitle reveal-up" data-delay="200">Mereka membuktikan bahwa usia bukan halangan untuk meraih mimpi dan mengubah dunia.</p>
+      </div>
+
+      <div class="tokoh-grid">
+
+        <div class="tokoh-card reveal-up" data-delay="0" id="tokoh-card-1">
+          <div class="tokoh-card-inner">
+            <div class="tokoh-img-wrap">
+              <div class="tokoh-avatar avatar-1">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="35" r="22" fill="#fbbf24"/>
+                  <ellipse cx="50" cy="85" rx="32" ry="20" fill="#2563eb"/>
+                  <circle cx="50" cy="35" r="18" fill="#fed7aa"/>
+                  <rect x="38" y="50" width="24" height="30" rx="4" fill="#2563eb"/>
+                  <circle cx="43" cy="32" r="3" fill="#1e3a8a"/>
+                  <circle cx="57" cy="32" r="3" fill="#1e3a8a"/>
+                  <path d="M44 40 Q50 44 56 40" stroke="#1e3a8a" stroke-width="1.5" fill="none"/>
+                </svg>
+              </div>
+              <div class="tokoh-avatar-ring"></div>
+              <div class="tokoh-badge-wrap">
+                <span class="tokoh-badge">Tech Innovator</span>
+              </div>
+            </div>
+            <div class="tokoh-info">
+              <h3>Rizky Aditya</h3>
+              <span class="tokoh-role"><i class="fas fa-laptop-code"></i> Founder TechIndo</span>
+              <p>"Teknologi bukan tujuan, tapi alat untuk menciptakan solusi nyata bagi masyarakat Indonesia."</p>
+              <div class="tokoh-achievement">
+                <span><i class="fas fa-trophy"></i> Forbes 30 Under 30</span>
+                <span><i class="fas fa-users"></i> 50K+ pengguna</span>
+              </div>
+              <div class="tokoh-social">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tokoh-card reveal-up" data-delay="100" id="tokoh-card-2">
+          <div class="tokoh-card-inner">
+            <div class="tokoh-img-wrap">
+              <div class="tokoh-avatar avatar-2">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="35" r="22" fill="#fbbf24"/>
+                  <ellipse cx="50" cy="85" rx="32" ry="20" fill="#7c3aed"/>
+                  <circle cx="50" cy="35" r="18" fill="#fcd5b0"/>
+                  <rect x="38" y="50" width="24" height="30" rx="4" fill="#7c3aed"/>
+                  <circle cx="44" cy="32" r="3" fill="#4c1d95"/>
+                  <circle cx="56" cy="32" r="3" fill="#4c1d95"/>
+                  <path d="M44 40 Q50 45 56 40" stroke="#4c1d95" stroke-width="1.5" fill="none"/>
+                  <path d="M32 30 Q36 20 44 28" stroke="#fbbf24" stroke-width="1.5" fill="none"/>
+                </svg>
+              </div>
+              <div class="tokoh-avatar-ring"></div>
+              <div class="tokoh-badge-wrap">
+                <span class="tokoh-badge">Social Leader</span>
+              </div>
+            </div>
+            <div class="tokoh-info">
+              <h3>Sari Indah Pratiwi</h3>
+              <span class="tokoh-role"><i class="fas fa-hands-helping"></i> Aktivis &amp; Pemimpin Muda</span>
+              <p>"Kepemimpinan sejati adalah tentang memberdayakan orang lain untuk mencapai potensi terbaik mereka."</p>
+              <div class="tokoh-achievement">
+                <span><i class="fas fa-trophy"></i> ASEAN Youth Leader</span>
+                <span><i class="fas fa-globe"></i> 20+ negara</span>
+              </div>
+              <div class="tokoh-social">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tokoh-card reveal-up" data-delay="200" id="tokoh-card-3">
+          <div class="tokoh-card-inner">
+            <div class="tokoh-img-wrap">
+              <div class="tokoh-avatar avatar-3">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="35" r="22" fill="#fbbf24"/>
+                  <ellipse cx="50" cy="85" rx="32" ry="20" fill="#059669"/>
+                  <circle cx="50" cy="35" r="18" fill="#fed7aa"/>
+                  <rect x="38" y="50" width="24" height="30" rx="4" fill="#059669"/>
+                  <circle cx="44" cy="32" r="3" fill="#064e3b"/>
+                  <circle cx="56" cy="32" r="3" fill="#064e3b"/>
+                  <path d="M44 40 Q50 44 56 40" stroke="#064e3b" stroke-width="1.5" fill="none"/>
+                </svg>
+              </div>
+              <div class="tokoh-avatar-ring"></div>
+              <div class="tokoh-badge-wrap">
+                <span class="tokoh-badge">Creative Artist</span>
+              </div>
+            </div>
+            <div class="tokoh-info">
+              <h3>Dimas Nugraha</h3>
+              <span class="tokoh-role"><i class="fas fa-paint-brush"></i> Digital Artist &amp; Designer</span>
+              <p>"Seni adalah bahasa universal yang menghubungkan hati dan pikiran tanpa batas budaya."</p>
+              <div class="tokoh-achievement">
+                <span><i class="fas fa-trophy"></i> National Design Award</span>
+                <span><i class="fas fa-heart"></i> 200K followers</span>
+              </div>
+              <div class="tokoh-social">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-dribbble"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tokoh-card reveal-up" data-delay="300" id="tokoh-card-4">
+          <div class="tokoh-card-inner">
+            <div class="tokoh-img-wrap">
+              <div class="tokoh-avatar avatar-4">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="35" r="22" fill="#fbbf24"/>
+                  <ellipse cx="50" cy="85" rx="32" ry="20" fill="#dc2626"/>
+                  <circle cx="50" cy="35" r="18" fill="#fcd5b0"/>
+                  <rect x="38" y="50" width="24" height="30" rx="4" fill="#dc2626"/>
+                  <circle cx="44" cy="32" r="3" fill="#7f1d1d"/>
+                  <circle cx="56" cy="32" r="3" fill="#7f1d1d"/>
+                  <path d="M44 40 Q50 45 56 40" stroke="#7f1d1d" stroke-width="1.5" fill="none"/>
+                  <path d="M30 28 Q38 18 46 26" stroke="#fbbf24" stroke-width="1.5" fill="none"/>
+                </svg>
+              </div>
+              <div class="tokoh-avatar-ring"></div>
+              <div class="tokoh-badge-wrap">
+                <span class="tokoh-badge">Entrepreneur</span>
+              </div>
+            </div>
+            <div class="tokoh-info">
+              <h3>Amelia Rachel</h3>
+              <span class="tokoh-role"><i class="fas fa-store"></i> Young Entrepreneur</span>
+              <p>"Mulai dari yang kamu punya, dengan apa yang kamu bisa. Jangan tunggu sempurna untuk memulai."</p>
+              <div class="tokoh-achievement">
+                <span><i class="fas fa-trophy"></i> Best Startup 2024</span>
+                <span><i class="fas fa-chart-line"></i> Rp 5M revenue</span>
+              </div>
+              <div class="tokoh-social">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE DIVIDER -->
+  <div class="wave-divider wave-4">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 C240,10 480,80 720,40 C960,0 1200,70 1440,30 L1440,80 L0,80 Z" fill="#06090f"/>
+    </svg>
+  </div>
+
+  <!-- ===== GALERI ===== -->
+  <section class="galeri" id="galeri">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag reveal-up" data-delay="0">Galeri</span>
+        <h2 class="section-title reveal-up" data-delay="100">Momen <span class="gold">Berharga</span></h2>
+        <p class="section-subtitle reveal-up" data-delay="200">Setiap momen adalah bukti nyata semangat generasi muda Indonesia yang luar biasa.</p>
+      </div>
+
+      <div class="galeri-filter reveal-up" data-delay="300">
+        <button class="filter-btn active" data-filter="all" id="filterAll">Semua</button>
+        <button class="filter-btn" data-filter="workshop" id="filterWorkshop">Workshop</button>
+        <button class="filter-btn" data-filter="komunitas" id="filterKomunitas">Komunitas</button>
+        <button class="filter-btn" data-filter="prestasi" id="filterPrestasi">Prestasi</button>
+      </div>
+
+      <div class="galeri-grid reveal-up" data-delay="400" id="galeriGrid">
+
+        <div class="galeri-item" data-category="workshop">
+          <div class="galeri-thumb g1">
+            <div class="galeri-overlay">
+              <div class="galeri-info">
+                <h4>Workshop Coding Nasional</h4>
+                <span>500+ Peserta</span>
+              </div>
+              <div class="galeri-zoom"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="galeri-content-placeholder">
+              <span class="galeri-emoji">💻</span>
+              <span class="galeri-label">Workshop Coding</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="galeri-item large" data-category="prestasi">
+          <div class="galeri-thumb g2">
+            <div class="galeri-overlay">
+              <div class="galeri-info">
+                <h4>Penghargaan Inovasi 2024</h4>
+                <span>Jakarta, Indonesia</span>
+              </div>
+              <div class="galeri-zoom"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="galeri-content-placeholder">
+              <span class="galeri-emoji">🏆</span>
+              <span class="galeri-label">Penghargaan Inovasi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="galeri-item" data-category="komunitas">
+          <div class="galeri-thumb g3">
+            <div class="galeri-overlay">
+              <div class="galeri-info">
+                <h4>Komunitas Kreatif</h4>
+                <span>12 Kota</span>
+              </div>
+              <div class="galeri-zoom"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="galeri-content-placeholder">
+              <span class="galeri-emoji">🎨</span>
+              <span class="galeri-label">Komunitas Kreatif</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="galeri-item" data-category="komunitas">
+          <div class="galeri-thumb g4">
+            <div class="galeri-overlay">
+              <div class="galeri-info">
+                <h4>Forum Pemuda Nasional</h4>
+                <span>Bali, 2024</span>
+              </div>
+              <div class="galeri-zoom"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="galeri-content-placeholder">
+              <span class="galeri-emoji">🤝</span>
+              <span class="galeri-label">Forum Pemuda</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="galeri-item" data-category="workshop">
+          <div class="galeri-thumb g5">
+            <div class="galeri-overlay">
+              <div class="galeri-info">
+                <h4>Leadership Summit</h4>
+                <span>Bandung, 2024</span>
+              </div>
+              <div class="galeri-zoom"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="galeri-content-placeholder">
+              <span class="galeri-emoji">🎖️</span>
+              <span class="galeri-label">Leadership Summit</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="galeri-item" data-category="prestasi">
+          <div class="galeri-thumb g6">
+            <div class="galeri-overlay">
+              <div class="galeri-info">
+                <h4>Kompetisi Startup Muda</h4>
+                <span>Juara 1 Nasional</span>
+              </div>
+              <div class="galeri-zoom"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="galeri-content-placeholder">
+              <span class="galeri-emoji">🚀</span>
+              <span class="galeri-label">Startup Competition</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE DIVIDER -->
+  <div class="wave-divider wave-5">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C200,80 500,0 800,50 C1100,90 1300,10 1440,40 L1440,80 L0,80 Z" fill="#080d18"/>
+    </svg>
+  </div>
+
+  <!-- ===== KONTAK ===== -->
+  <section class="kontak" id="kontak">
+    <div class="kontak-bg-decoration"></div>
+    <!-- Animated lines -->
+    <div class="kontak-lines">
+      <div class="k-line kl-1"></div>
+      <div class="k-line kl-2"></div>
+      <div class="k-line kl-3"></div>
+    </div>
+
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag reveal-up" data-delay="0">Hubungi Kami</span>
+        <h2 class="section-title reveal-up" data-delay="100">Mari Bergabung <span class="gold">Bersama</span></h2>
+        <p class="section-subtitle reveal-up" data-delay="200">Punya pertanyaan atau ingin bergabung? Kami siap menyambut kamu!</p>
+      </div>
+
+      <div class="kontak-grid">
+
+        <div class="kontak-info reveal-left" data-delay="0">
+          <div class="info-card">
+            <div class="info-icon pulse-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Alamat</h4>
+              <p>Jl. Pemuda Hebat No. 17<br/>Jakarta Pusat, 10110</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon pulse-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email</h4>
+              <p>halo@generasimudahebat.id</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon pulse-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4>Telepon</h4>
+              <p>+62 21 5555 0817</p>
+            </div>
+          </div>
+
+          <div class="social-media-section">
+            <h4>Ikuti Kami</h4>
+            <div class="social-icons">
+              <a href="#" class="social-icon-btn" id="socialIG" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-icon-btn" id="socialFB" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-icon-btn" id="socialTW" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-icon-btn" id="socialYT" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="social-icon-btn" id="socialTT" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="kontak-form reveal-right" data-delay="0">
+          <form id="contactForm" class="form">
+            <div class="form-group floating-label-group">
+              <input type="text" id="nama" name="nama" placeholder=" " required />
+              <label for="nama">Nama Lengkap</label>
+              <div class="input-line"></div>
+            </div>
+            <div class="form-group floating-label-group">
+              <input type="email" id="email" name="email" placeholder=" " required />
+              <label for="email">Email</label>
+              <div class="input-line"></div>
+            </div>
+            <div class="form-group">
+              <label for="subjek">Subjek</label>
+              <select id="subjek" name="subjek">
+                <option value="">-- Pilih Subjek --</option>
+                <option value="workshop">Workshop Teknologi</option>
+                <option value="leadership">Pelatihan Kepemimpinan</option>
+                <option value="komunitas">Komunitas Kreatif</option>
+                <option value="inovasi">Program Inovasi</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group floating-label-group">
+              <textarea id="pesan" name="pesan" rows="5" placeholder=" " required></textarea>
+              <label for="pesan">Pesan</label>
+              <div class="input-line"></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full magnetic" id="btnKirim">
+              <span>Kirim Pesan</span>
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon bounce-in">✅</div>
+            <h3>Pesan Terkirim!</h3>
+            <p>Terima kasih telah menghubungi kami. Tim kami akan segera merespons pesanmu.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-top-glow"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand reveal-up" data-delay="0">
+          <div class="footer-logo">
+            <span class="logo-icon">★</span>
+            <span>Generasi Muda Hebat</span>
+          </div>
+          <p>Komunitas anak muda Indonesia yang berkarya, menginspirasi, dan membangun masa depan bangsa.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-links reveal-up" data-delay="100">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang Kami</a></li>
+            <li><a href="#program">Program</a></li>
+            <li><a href="#tokoh">Tokoh Inspiratif</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="footer-links reveal-up" data-delay="200">
+          <h4>Program</h4>
+          <ul>
+            <li><a href="#program">Workshop Teknologi</a></li>
+            <li><a href="#program">Pelatihan Kepemimpinan</a></li>
+            <li><a href="#program">Komunitas Kreatif</a></li>
+            <li><a href="#program">Program Inovasi</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter reveal-up" data-delay="300">
+          <h4>Newsletter</h4>
+          <p>Dapatkan informasi terbaru tentang program dan kegiatan kami.</p>
+          <div class="newsletter-form">
+            <input type="email" id="newsletterEmail" placeholder="Email kamu..." />
+            <button id="btnNewsletter" aria-label="Subscribe"><i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Generasi Muda Hebat. Dibuat dengan <span class="heart">❤️</span> untuk Indonesia.</p>
+        <p>Berkarya · Menginspirasi · Membangun</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+    <div class="lightbox-content" id="lightboxContent"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
